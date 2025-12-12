@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telecel Data Purchase - iMohTech Data Hub</title>
+<style>
+:root{
+  --brand-red: #C62828;
+  --brand-light: #E53935;
+  --accent-yellow: #FFEB3B;
+  --text-dark: #0b2545;
+  --muted: #6b7280;
+  --card-bg: #ffeaea;
+  --radius:12px;
+}
+
+/* RESET & BASE */
+*{box-sizing:border-box;}
+body{margin:0;font-family:Inter,sans-serif;background:#fff5f5;color:var(--text-dark);line-height:1.5;}
+a{text-decoration:none;color:inherit;}
+.wrap{max-width:600px;margin:0 auto;padding:20px;text-align:center;}
+
+/* HEADER */
+header{background:linear-gradient(90deg,var(--brand-red),var(--brand-light));padding:14px 24px;border-radius:0 0 12px 12px;text-align:center;color:#fff;font-size:20px;font-weight:700;box-shadow:0 6px 18px rgba(198,40,40,0.12);}
+header h1{margin:0;font-size:22px;}
+
+/* FORM */
+form{background:var(--card-bg);padding:20px;border-radius:var(--radius);box-shadow:0 8px 24px rgba(198,40,40,0.1);margin-top:30px;}
+form label{display:block;margin-bottom:6px;font-weight:600;}
+form select, form input{width:100%;padding:12px 14px;margin-bottom:18px;border-radius:8px;border:1px solid rgba(198,40,40,0.4);font-size:16px;}
+form button{width:100%;background:var(--brand-red);color:#fff;font-weight:700;padding:14px;border:none;border-radius:12px;font-size:16px;cursor:pointer;transition:0.3s;}
+form button:hover{transform:translateY(-2px);}
+
+/* POPUP */
+.popup-overlay{
+  position:fixed;
+  top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  justify-content:center;align-items:center;
+  z-index:100;
+}
+.popup{
+  background:var(--brand-red);
+  color:#fff;
+  padding:30px;
+  border-radius:16px;
+  max-width:400px;
+  width:90%;
+  text-align:center;
+  box-shadow:0 8px 24px rgba(0,0,0,0.4);
+  animation:fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.8);}
+  to{opacity:1; transform:scale(1);}
+}
+.popup h3{margin-bottom:20px;font-size:18px;}
+.popup p{margin:12px 0;font-size:16px;}
+
+/* WhatsApp Button */
+.whatsapp-btn{
+  display:inline-block;
+  margin-top:18px;
+  background:#25D366;
+  color:#fff;
+  padding:12px 20px;
+  border-radius:50px;
+  font-weight:700;
+  text-decoration:none;
+  animation:bounce 1.5s infinite;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+
+/* DELIVERED MESSAGES BOX */
+.delivered-box{
+  position:relative;
+  width:100%;
+  max-width:500px;
+  height:220px;
+  margin:40px auto;
+  background:#ffeaea;
+  border-radius:12px;
+  padding:12px 16px;
+  overflow:hidden;
+  box-shadow:0 8px 24px rgba(198,40,40,0.1);
+  border:1px solid rgba(198,40,40,0.3);
+}
+.delivered-box ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  position:absolute;
+  bottom:0;
+  animation:scroll-up 120s linear infinite;
+}
+.delivered-box li{
+  font-size:14px;
+  color:#0b2545;
+  margin-bottom:12px;
+  padding:6px 10px;
+  background:rgba(198,40,40,0.08);
+  border-radius:8px;
+  font-weight:600;
+}
+@keyframes scroll-up{
+  0%{transform:translateY(100%);}
+  100%{transform:translateY(-100%);}
+}
+.delivered-box:hover ul{animation-play-state:paused;}
+
+/* FOOTER */
+footer{
+  background:linear-gradient(90deg,var(--brand-red),var(--brand-light));
+  color:#fff;
+  padding:20px;
+  border-radius:12px 12px 0 0;
+  margin-top:40px;
+  box-shadow:0 10px 30px rgba(198,40,40,0.12);
+  text-align:center;
+  font-size:14px;
+}
+
+/* INFO TEXT */
+.info{margin-bottom:20px;color:var(--text-dark);font-weight:600;text-align:center;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Telecel Data Purchase</h1>
+</header>
+<a href="index.html">← Back to Home</a>
+<main class="wrap">
+  <div class="info">Select a package, enter your number, and submit to make payment.</div>
+
+
+<img src="t.png" alt="My l1 image" width="300" height="auto">
+
+
+  <form id="dataForm">
+    <label for="bundle">Select Package</label>
+    <select id="bundle" name="bundle" required>
+      <option value="">-- Select One --</option>
+      <option value="5GB — 10₵">5GB — 10₵</option>
+      <option value="10GB — 20₵">10GB — 20₵</option>
+      <option value="15GB — 30₵">15GB — 30₵</option>
+      <option value="20GB — 40₵">20GB — 40₵</option>
+      <option value="25GB — 50₵">25GB — 50₵</option>
+      <option value="30GB — 60₵">30GB — 60₵</option>
+      <option value="40GB — 80₵">40GB — 80₵</option>
+      <option value="50GB — 90₵">50GB — 90₵</option>
+      <option value="100GB — 170₵">100GB — 170₵</option>
+    </select>
+
+    <label for="number">Enter Phone Number (10 digits only)</label>
+    <input type="text" id="number" name="number" placeholder="e.g., 020xxxxxxx" pattern="[0-9]{10}" required>
+
+    <button type="submit">Submit & Make Payment</button>
+  </form>
+
+  <!-- DELIVERED MESSAGES BOX -->
+  <div class="delivered-box">
+    <ul>
+      <li>1GB delivered to 0208785xxx ✅</li>
+      <li>2GB delivered to 0209054xxx ✅</li>
+      <li>3GB delivered to 0509906xxx ✅</li>
+      <li>5GB delivered to 0209866xxx ✅</li>
+      <li>10GB delivered to 0209787xxx ✅</li>
+      <li>1GB delivered to 0207065xxx ✅</li>
+      <li>2GB delivered to 0500998xxx ✅</li>
+      <li>3GB delivered to 0503374xxx ✅</li>
+      <li>5GB delivered to 0207755xxx ✅</li>
+      <li>10GB delivered to 0508765xxx ✅</li>
+      <li>1GB delivered to 0209064xxx ✅</li>
+      <li>2GB delivered to 0209067xxx ✅</li>
+      <li>3GB delivered to 0206431xxx ✅</li>
+      <li>5GB delivered to 0209991xxx ✅</li>
+      <li>10GB delivered to 0209095xxx ✅</li>
+      <li>1GB delivered to 0206431xxx ✅</li>
+      <li>2GB delivered to 0207789xxx ✅</li>
+      <li>5GB delivered to 0500081xxx ✅</li>
+      <li>3GB delivered to 0206459xxx ✅</li>
+      <li>10GB delivered to 0207760xxx ✅</li>
+    </ul>
+  </div>
+
+</main>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup" id="popupContent">
+    <h3 id="popupTitle">Make Payment to 0507439521</h3>
+    <p>MAKE PAYMENT: <span id="countdown">02:00</span></p>
+    <div id="processingMessage" style="display:none;">
+      <p>We are processing your order...</p>
+      <p>If payment was successful, you will receive your data within 5 minutes.</p>
+      <p>If unsuccessful, kindly retry payment or contact us on WhatsApp.</p>
+      <a class="whatsapp-btn" href="https://wa.me/233507439521" target="_blank">Contact on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+
+<img src="t2.png" alt="My l1 image" width="360" height="auto">
+
+<footer>
+  📧 imotechconnections@gmail.com | <br>
+  © 2025 iMohTech Data Hub — Accra, Ghana
+</footer>
+
+<script>
+// Form submission
+const form = document.getElementById('dataForm');
+const popupOverlay = document.getElementById('popupOverlay');
+const countdownEl = document.getElementById('countdown');
+const processingMessage = document.getElementById('processingMessage');
+const popupTitle = document.getElementById('popupTitle');
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  const bundle = document.getElementById('bundle').value;
+  const number = document.getElementById('number').value.trim();
+
+  if(!bundle){
+    alert('Please select a package.');
+    return;
+  }
+  if(!/^[0-9]{10}$/.test(number)){
+    alert('Phone number must be exactly 10 digits.');
+    return;
+  }
+
+  popupTitle.textContent = `Make Payment to 0507439521 for ${bundle}`;
+
+  popupOverlay.style.display = 'flex';
+  processingMessage.style.display = 'none';
+  countdownEl.parentElement.style.display = 'block';
+
+  let time = 120;
+  countdownEl.textContent = formatTime(time);
+  const timer = setInterval(()=>{
+    time--;
+    countdownEl.textContent = formatTime(time);
+    if(time <= 0){
+      clearInterval(timer);
+      countdownEl.parentElement.style.display = 'none';
+      processingMessage.style.display = 'block';
+    }
+  },1000);
+});
+
+function formatTime(sec){
+  const m = Math.floor(sec/60).toString().padStart(2,'0');
+  const s = (sec%60).toString().padStart(2,'0');
+  return `${m}:${s}`;
+}
+</script>
+
+</body>
+</html>

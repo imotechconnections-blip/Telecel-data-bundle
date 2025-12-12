@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>iMohTech Data Hub - Telecel</title>
+<style>
+:root{
+  --brand-red: #C62828;
+  --brand-light: #E53935;
+  --accent-yellow: #FFEB3B;
+  --text-dark: #0b2545;
+  --muted: #6b7280;
+  --card-bg: #ffeaea;
+  --radius:12px;
+}
+
+/* RESET & BASE */
+*{box-sizing:border-box;}
+body{margin:0;font-family:Inter,sans-serif;background:#fff5f5;color:var(--text-dark);line-height:1.5;}
+a{text-decoration:none;color:inherit;}
+.wrap{max-width:1100px;margin:0 auto;padding:20px;}
+
+/* NAVIGATION */
+nav{background:linear-gradient(90deg,var(--brand-red),var(--brand-light));padding:14px 24px;border-radius:0 0 12px 12px;position:sticky;top:0;z-index:50;box-shadow:0 6px 18px rgba(198,40,40,0.12);}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:auto;}
+.nav-inner .brand{color:#fff;font-weight:700;font-size:20px;}
+
+/* HERO */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:40px;gap:18px;}
+.hero h1{font-size:32px;color:var(--brand-red);}
+.hero p{color:var(--muted);font-size:16px;}
+.hero-cta a{display:inline-block;background:var(--brand-red);color:#fff;font-weight:700;padding:14px 24px;border-radius:12px;box-shadow:0 8px 20px rgba(198,40,40,0.18);transition:0.3s;}
+.hero-cta a:hover{transform:translateY(-2px);}
+
+/* SLIDING TEXT */
+.slide-text{font-size:22px;font-weight:600;color:var(--brand-red);height:28px;overflow:hidden;position:relative;margin:20px 0;}
+.slide-text span{position:absolute;animation:slide 6s infinite;}
+@keyframes slide{
+  0%{top:0;}
+  20%{top:0;}
+  25%{top:-28px;}
+  45%{top:-28px;}
+  50%{top:-56px;}
+  70%{top:-56px;}
+  75%{top:-84px;}
+  95%{top:-84px;}
+  100%{top:0;}
+}
+
+/* CONTACT */
+.contact{margin-top:30px;text-align:center;}
+.contact p{margin:6px 0;font-weight:600;}
+
+/* FOOTER */
+footer{
+  background:linear-gradient(90deg,var(--brand-red),var(--brand-light));
+  color:#fff;
+  padding:28px;
+  border-radius:12px 12px 0 0;
+  margin-top:40px;
+  box-shadow:0 10px 30px rgba(198,40,40,0.12);
+  text-align:center;
+  font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner wrap">
+    <div class="brand">iMohTech Data Hub</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<main class="wrap hero">
+  <h1>iMohTech Data Hub</h1>
+  <p>Affordable data • Instant delivery • Trusted service</p>
+<img src="t2.png" alt="My l1 image" width="300" height="auto">
+  <!-- Sliding text -->
+  <div class="slide-text">
+    <span>Telecel Data</span>
+    <span>Fast & Reliable</span>
+    <span>Instant Delivery</span>
+    <span>Affordable Bundles</span>
+  </div>
+
+  <!-- CTA -->
+  <div class="hero-cta">
+    
+<a href="next.html">Go to Next Page →</a>
+    </a>
+  </div>
+
+  <!-- Contact -->
+  <div class="contact">
+    <p>📧 imotechconnections@gmail.com</p>
+    
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 iMohTech Data Hub — Accra, Ghana. All rights reserved.
+</footer>
+
+</body>
+</html>
